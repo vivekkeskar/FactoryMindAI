@@ -1,0 +1,92 @@
+#usda 1.0
+(
+    defaultPrim = "Factory"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Factory"
+{
+    def Cube "Floor"
+    {
+        color3f[] primvars:displayColor = [(0.45, 0.48, 0.52)]
+        float3 xformOp:scale = (8, 5, 0.1)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+    }
+
+    def Xform "Machines"
+    {
+        def Cube "M_101"
+        {
+            custom string factory:machineId = "M-101"
+            custom string factory:machineName = "Industrial Motor"
+            custom string factory:productionLine = "Assembly Line A"
+            custom string factory:status = "critical"
+            color3f[] primvars:displayColor = [(0.85, 0.12, 0.12)]
+            custom double sensor:load = 83.12
+            custom double sensor:pressure = 4.83
+            custom double sensor:rpm = 1777
+            custom double sensor:temperature = 103.51
+            custom string sensor:timestamp = "2026-12-18T08:49:40.797666+00:00"
+            custom double sensor:vibration = 2.05
+            float3 xformOp:scale = (1.2, 0.8, 0.8)
+            double3 xformOp:translate = (-4, 2, 0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "M_102"
+        {
+            custom string factory:machineId = "M-102"
+            custom string factory:machineName = "Hydraulic Press"
+            custom string factory:productionLine = "Assembly Line A"
+            custom string factory:status = "normal"
+            color3f[] primvars:displayColor = [(0.15, 0.65, 0.3)]
+            custom double sensor:load = 62.71
+            custom double sensor:pressure = 5.09
+            custom double sensor:rpm = 1216
+            custom double sensor:temperature = 47.05
+            custom string sensor:timestamp = "2026-12-18T08:49:40.860351+00:00"
+            custom double sensor:vibration = 2.48
+            float3 xformOp:scale = (1, 1, 1.5)
+            double3 xformOp:translate = (4, 2, 1.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "M_103"
+        {
+            custom string factory:machineId = "M-103"
+            custom string factory:machineName = "Conveyor System"
+            custom string factory:productionLine = "Packaging Line B"
+            custom string factory:status = "critical"
+            color3f[] primvars:displayColor = [(0.85, 0.12, 0.12)]
+            custom double sensor:load = 65.5
+            custom double sensor:pressure = 6.01
+            custom double sensor:rpm = 1601
+            custom double sensor:temperature = 60.42
+            custom string sensor:timestamp = "2026-12-18T08:49:40.866581+00:00"
+            custom double sensor:vibration = 8.48
+            float3 xformOp:scale = (2, 0.6, 0.5)
+            double3 xformOp:translate = (-4, -2, 0.6)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "M_104"
+        {
+            custom string factory:machineId = "M-104"
+            custom string factory:machineName = "Robotic Arm"
+            custom string factory:productionLine = "Assembly Line B"
+            custom string factory:status = "normal"
+            color3f[] primvars:displayColor = [(0.15, 0.65, 0.3)]
+            custom double sensor:load = 58.48
+            custom double sensor:pressure = 4.84
+            custom double sensor:rpm = 1342
+            custom double sensor:temperature = 59.32
+            custom string sensor:timestamp = "2026-12-18T08:49:40.872645+00:00"
+            custom double sensor:vibration = 2.4
+            float3 xformOp:scale = (0.8, 0.8, 1.2)
+            double3 xformOp:translate = (4, -2, 1.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

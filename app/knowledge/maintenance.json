@@ -1,0 +1,50 @@
+[
+    {
+        "id": "KB-001",
+        "title": "Motor Overheating",
+        "category": "temperature",
+        "content": "Excessive motor temperature may indicate cooling failure, restricted ventilation or excessive load. Request qualified maintenance inspection and review cooling performance."
+    },
+    {
+        "id": "KB-002",
+        "title": "Excessive Machine Vibration",
+        "category": "vibration",
+        "content": "Abnormal vibration may indicate bearing wear, shaft misalignment or mechanical imbalance. Review vibration trends and request mechanical inspection."
+    },
+    {
+        "id": "KB-003",
+        "title": "Hydraulic Pressure Fault",
+        "category": "pressure",
+        "content": "Abnormal hydraulic pressure may indicate blocked flow or pressure regulation failure. Request qualified inspection of hydraulic components."
+    },
+    {
+        "id": "KB-004",
+        "title": "Machine Overload",
+        "category": "load",
+        "content": "Excessive machine load increases temperature and component wear. Review production demand and operating conditions."
+    },
+    {
+        "id": "KB-005",
+        "title": "Preventive Maintenance",
+        "category": "maintenance",
+        "content": "Preventive maintenance includes scheduled inspections, sensor trend analysis and service records. Follow manufacturer recommendations and approved site procedures."
+    },
+    {
+        "id": "KB-006",
+        "title": "Supervisor Approval Policy",
+        "category": "safety",
+        "content": "Critical actions in FactoryMind AI require supervisor approval. All machine control actions are simulated. Real emergencies must follow established site safety procedures."
+    },
+    {
+        "id": "KB-007",
+        "title": "Normal Operating Conditions",
+        "category": "normal",
+        "content": "Continue routine monitoring when readings remain within configured limits. Investigate persistent unusual sensor patterns."
+    },
+    {
+        "id": "KB-008",
+        "title": "Sensor Reliability",
+        "category": "monitoring",
+        "content": "Unexpected readings may indicate equipment faults, calibration issues or communication problems. Validate sensor readings before confirming faults."
+    }
+]
