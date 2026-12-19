@@ -18,6 +18,28 @@ st.set_page_config(
     layout="wide",
 )
 
+
+st.markdown(
+    """
+    <style>
+        [data-testid="stToolbar"] {
+            display: none !important;
+        }
+        [data-testid="stDecoration"] {
+            display: none !important;
+        }
+        #MainMenu {
+            visibility: hidden;
+        }
+        footer {
+            visibility: hidden;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
 SCENARIOS = {
     "Normal operation": "normal",
     "Motor overheating": "overheating",
