@@ -1,3 +1,4 @@
+import logging
 from functools import lru_cache
 from typing import Annotated
 
@@ -122,6 +123,10 @@ def generate_report(
         )
 
     except Exception as exc:
+        logging.getLogger("uvicorn.error").error(
+            "NVIDIA report failed: %s",
+            type(exc).__name__,
+        )
         raise HTTPException(
             status_code=503,
             detail="NVIDIA knowledge report unavailable",
