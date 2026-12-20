@@ -10,3 +10,5 @@ venv/
 *.sqlite3
 data/chroma/
 logs/
+
+.streamlit/secrets.toml

@@ -122,3 +122,91 @@ def test_automatic_indexing_existing_store(mock_store, mock_index):
 
     assert ensure_knowledge_indexed() == 8
     mock_index.assert_not_called()
+
+
+@patch("app.services.reasoning.get_llm")
+@patch("app.services.reasoning.MaintenanceRetriever")
+def test_reasoning_when_retrieval_fails(mock_retriever, mock_llm):
+    mock_retriever.return_value.search.side_effect = RuntimeError(
+        "NVIDIA embedding service unavailable"
+    )
+
+    mock_llm.return_value.invoke.return_value = Mock(
+        content="Inspect the cooling system after supervisor approval."
+    )
+
+    reading = FactorySimulator(seed=42).generate_reading(
+        "M-101", "overheating"
+    )
+
+    result = factory_workflow.invoke({"reading": reading})
+
+    report = NemotronReasoningService().explain_with_knowledge(
+        result["monitoring"],
+        result["prediction"],
+        result["decision"],
+    )
+
+    assert report["explanation"]
+    assert report["retrieval_status"] == "unavailable"
+    assert report["sources"] == []
+    assert result["execution"].status == "pending_approval"
+
+    mock_llm.return_value.invoke.assert_called_once()
+
+    messages = mock_llm.return_value.invoke.call_args.args[0]
+    assert "Knowledge retrieval is unavailable" in messages[1].content
+
+
+@patch("app.services.reasoning.get_llm")
+@patch("app.services.reasoning.MaintenanceRetriever")
+def test_reasoning_with_empty_retrieval(mock_retriever, mock_llm):
+    mock_retriever.return_value.search.return_value = []
+
+    mock_llm.return_value.invoke.return_value = Mock(
+        content="Continue monitoring the machine."
+    )
+
+    reading = FactorySimulator(seed=42).generate_reading(
+        "M-101", "normal"
+    )
+
+    result = factory_workflow.invoke({"reading": reading})
+
+    report = NemotronReasoningService().explain_with_knowledge(
+        result["monitoring"],
+        result["prediction"],
+        result["decision"],
+    )
+
+    assert report["retrieval_status"] == "unavailable"
+    assert report["sources"] == []
+    assert report["explanation"]
+
+
+@patch("app.services.reasoning.get_llm")
+@patch("app.services.reasoning.MaintenanceRetriever")
+def test_reasoning_when_llm_also_fails(mock_retriever, mock_llm):
+    mock_retriever.return_value.search.side_effect = RuntimeError(
+        "Embedding service unavailable"
+    )
+
+    mock_llm.return_value.invoke.side_effect = RuntimeError(
+        "NVIDIA reasoning service unavailable"
+    )
+
+    reading = FactorySimulator(seed=42).generate_reading(
+        "M-101", "overheating"
+    )
+
+    result = factory_workflow.invoke({"reading": reading})
+
+    with pytest.raises(
+        RuntimeError,
+        match="NVIDIA reasoning service unavailable",
+    ):
+        NemotronReasoningService().explain_with_knowledge(
+            result["monitoring"],
+            result["prediction"],
+            result["decision"],
+        )

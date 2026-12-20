@@ -378,7 +378,7 @@ python -m ruff check app dashboard tests
 
 | Verification | Result |
 |---|---|
-| Automated tests | 71 passed |
+| Automated tests | 80 passed |
 | Factory scenario checks | 20 passed |
 | Ruff checks | Passed |
 | NVIDIA inference | Verified |
@@ -446,3 +446,45 @@ Vivek Keskar
 Computer Engineering
 
 FactoryMind AI — Technical Assignment Prototype
+
+
+## Live Deployment
+
+- Frontend: https://factorymind-ai-vivek.streamlit.app
+- Backend: https://factorymindai-tbbi.onrender.com
+- API documentation: https://factorymindai-tbbi.onrender.com/docs
+
+## NVIDIA Service Resilience
+
+The application uses NVIDIA Nemotron for maintenance reasoning
+and NVIDIA embeddings with ChromaDB for knowledge retrieval.
+
+During final integration testing, the hosted NVIDIA embedding
+endpoint returned HTTP 400 with a degraded-function error.
+
+When retrieval is unavailable, the application generates a
+Nemotron report using agent findings only. The dashboard
+displays a warning, and no retrieved references are claimed.
+The original RAG pipeline remains configured and resumes
+when the embedding service becomes available.
+
+Human approval requirements remain unchanged.
+
+Validation:
+- 80 automated tests passed.
+- 11 knowledge retrieval and reasoning tests passed.
+- 3 new fallback tests passed.
+- Ruff checks passed.
+- Live Nemotron fallback report verified locally.
+
+## API Protection
+
+Protected API endpoints require a shared token in production.
+The dashboard sends the token using the X-Factory-Token header.
+
+Health checks and API documentation remain public.
+Deployment secrets are stored outside version control.
+
+Six API protection tests passed.
+Individual user authentication and public dashboard
+rate limiting are outside the current prototype scope.

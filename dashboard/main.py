@@ -252,6 +252,13 @@ def show_analysis(record):
     report = st.session_state["reports"].get(record["id"])
 
     if report:
+        if report.get("retrieval_status") == "unavailable":
+            st.warning(
+                "Knowledge retrieval is currently unavailable. "
+                "This NVIDIA Nemotron report is based on agent "
+                "findings only, without retrieved references."
+            )
+
         st.write(report["explanation"])
 
         with st.expander("Retrieved knowledge sources"):

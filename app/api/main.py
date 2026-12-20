@@ -1,9 +1,11 @@
 import logging
+import os
+import secrets
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Query
-from fastapi.responses import Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse, Response
 
 from app.api.schemas import AnalysisRequest, ApprovalRequest
 from app.core.agent_models import (
@@ -22,6 +24,44 @@ app = FastAPI(
     description="Agentic orchestration for a simulated smart factory",
     version="1.0.0",
 )
+
+
+@app.middleware("http")
+async def protect_api(request: Request, call_next):
+    public_paths = {
+        "/health",
+        "/docs",
+        "/redoc",
+        "/openapi.json",
+        "/docs/oauth2-redirect",
+    }
+
+    if request.url.path in public_paths:
+        return await call_next(request)
+
+    token = os.getenv("FACTORY_API_TOKEN", "").strip()
+    production = os.getenv("APP_ENV") == "production"
+
+    if not token:
+        if production:
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "API protection not configured"},
+            )
+        return await call_next(request)
+
+    supplied = request.headers.get("X-Factory-Token", "")
+
+    if not secrets.compare_digest(
+        supplied.encode("utf-8"),
+        token.encode("utf-8"),
+    ):
+        return JSONResponse(
+            status_code=401,
+            content={"detail": "Unauthorized request"},
+        )
+
+    return await call_next(request)
 
 
 @lru_cache(maxsize=1)

@@ -11,7 +11,10 @@ API_URL = os.getenv(
 ).rstrip("/")
 
 
+API_TOKEN = os.getenv("FACTORY_API_TOKEN", "").strip()
+
 CLIENT = httpx.Client(
+    headers={"X-Factory-Token": API_TOKEN} if API_TOKEN else {},
     timeout=120.0,
     limits=httpx.Limits(
         max_connections=10,

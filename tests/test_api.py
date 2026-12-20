@@ -190,3 +190,59 @@ def test_digital_twin_sensor_data(client):
     assert "sensor:vibration" in response.text
     assert "sensor:pressure" in response.text
     assert "sensor:load" in response.text
+
+
+def test_api_token_missing(client, monkeypatch):
+    monkeypatch.setenv("FACTORY_API_TOKEN", "test-token")
+
+    response = client.get("/machines")
+
+    assert response.status_code == 401
+
+
+def test_api_token_invalid(client, monkeypatch):
+    monkeypatch.setenv("FACTORY_API_TOKEN", "test-token")
+
+    response = client.get(
+        "/machines",
+        headers={"X-Factory-Token": "wrong-token"},
+    )
+
+    assert response.status_code == 401
+
+
+def test_api_token_valid(client, monkeypatch):
+    monkeypatch.setenv("FACTORY_API_TOKEN", "test-token")
+
+    response = client.get(
+        "/machines",
+        headers={"X-Factory-Token": "test-token"},
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 4
+
+
+def test_health_remains_public(client, monkeypatch):
+    monkeypatch.setenv("FACTORY_API_TOKEN", "test-token")
+
+    response = client.get("/health")
+
+    assert response.status_code == 200
+
+
+def test_production_requires_token(client, monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.delenv("FACTORY_API_TOKEN", raising=False)
+
+    response = client.get("/machines")
+
+    assert response.status_code == 503
+
+
+def test_report_requires_token(client, monkeypatch):
+    monkeypatch.setenv("FACTORY_API_TOKEN", "test-token")
+
+    response = client.post("/analyses/example/report")
+
+    assert response.status_code == 401

@@ -1,3 +1,5 @@
+import logging
+
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from app.core.agent_models import (
@@ -69,15 +71,36 @@ class NemotronReasoningService:
             f"{decision.reason}"
         )
 
-        sources = MaintenanceRetriever().search(
-            query,
-            limit=3,
-        )
+        retrieval_status = "available"
+
+        try:
+            sources = MaintenanceRetriever().search(
+                query,
+                limit=3,
+            )
+        # Keep reasoning available when the retrieval provider fails.
+        except Exception as exc:  # noqa: BLE001
+            logging.getLogger(__name__).warning(
+                "Knowledge retrieval unavailable: %s",
+                type(exc).__name__,
+            )
+            sources = []
+            retrieval_status = "unavailable"
+
+        if not sources:
+            retrieval_status = "unavailable"
 
         context = "\n\n".join(
             f"[{source['source']}] {source['content']}"
             for source in sources
         )
+
+        if retrieval_status == "unavailable":
+            context = (
+                "Knowledge retrieval is unavailable. "
+                "Use only the supplied agent findings. "
+                "Do not claim external knowledge verification."
+            )
 
         explanation = self.explain(
             monitoring,
@@ -89,4 +112,5 @@ class NemotronReasoningService:
         return {
             "explanation": explanation,
             "sources": sources,
+            "retrieval_status": retrieval_status,
         }
