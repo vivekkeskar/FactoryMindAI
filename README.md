@@ -378,7 +378,7 @@ python -m ruff check app dashboard tests
 
 | Verification | Result |
 |---|---|
-| Automated tests | 80 passed |
+| Automated tests | 81 passed |
 | Factory scenario checks | 20 passed |
 | Ruff checks | Passed |
 | NVIDIA inference | Verified |

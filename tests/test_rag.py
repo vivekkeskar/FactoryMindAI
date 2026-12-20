@@ -210,3 +210,33 @@ def test_reasoning_when_llm_also_fails(mock_retriever, mock_llm):
             result["prediction"],
             result["decision"],
         )
+
+
+@patch("app.services.reasoning.get_llm")
+def test_report_preserves_sensor_facts_and_approval(mock_llm):
+    mock_llm.return_value.invoke.return_value = Mock(
+        content="Inspect the cooling system."
+    )
+
+    reading = FactorySimulator(seed=42).generate_reading(
+        "M-101", "overheating"
+    )
+    reading = reading.model_copy(
+        update={"temperature": 101.84, "load": 89.39}
+    )
+
+    result = factory_workflow.invoke({"reading": reading})
+
+    explanation = NemotronReasoningService().explain(
+        result["monitoring"],
+        result["prediction"],
+        result["decision"],
+    )
+
+    assert "temperature: 101.84 °C" in explanation
+    assert "load: 89.39 %" in explanation
+    assert "threshold 90.00 °C, severity critical" in explanation
+    assert "threshold 85.00 %, severity warning" in explanation
+    assert "Supervisor approval is required" in explanation
+    assert "All actions are simulated" in explanation
+    assert "Inspect the cooling system." in explanation

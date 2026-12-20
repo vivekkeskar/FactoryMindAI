@@ -261,12 +261,13 @@ def show_analysis(record):
 
         st.write(report["explanation"])
 
-        with st.expander("Retrieved knowledge sources"):
-            for source in report["sources"]:
-                st.markdown(
-                    f"**{source['source']} — {source['title']}**"
-                )
-                st.write(source["content"])
+        if report.get("sources"):
+            with st.expander("Retrieved knowledge sources"):
+                for source in report["sources"]:
+                    st.markdown(
+                        f"**{source['source']} — {source['title']}**"
+                    )
+                    st.write(source["content"])
 
 
 def machine_analysis(machines):
