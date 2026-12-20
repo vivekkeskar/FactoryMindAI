@@ -82,13 +82,13 @@ class NemotronReasoningService:
             raise RuntimeError("Empty NVIDIA reasoning response")
 
         return (
-            f"Machine: {monitoring.machine_id}\\n\\n"
-            f"Sensor findings: {anomaly_details}\\n\\n"
+            f"Machine: {monitoring.machine_id}\n\n"
+            f"Sensor findings: {anomaly_details}\n\n"
             f"Risk score: {prediction.risk_score:.2f}/100 "
-            f"({prediction.risk_level}).\\n\\n"
+            f"({prediction.risk_level}).\n\n"
             f"Proposed action: "
             f"{decision.action.replace('_', ' ')}. "
-            f"{approval_note} All actions are simulated.\\n\\n"
+            f"{approval_note} All actions are simulated.\n\n"
             f"NVIDIA maintenance suggestions: "
             f"{response.content.strip()}"
         )
